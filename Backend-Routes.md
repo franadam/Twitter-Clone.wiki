@@ -1,8 +1,6 @@
-# Backend Routes
+# API Endpoints
 
-## API Endpoints
-
-### `users`
+## `users`
 
 * `GET /api/users/:username` -  returns the user information including tweets and likes
 * `POST /api/users/register` -  sign up a user
@@ -27,8 +25,7 @@
 
 ***
 
-
-### `tweets`
+## `tweets`
 
 * `GET /api/tweets` -  returns the all the tweets
 * `POST /api/tweets` -  create a tweet
