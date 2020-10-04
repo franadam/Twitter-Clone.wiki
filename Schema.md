@@ -1,36 +1,132 @@
 # MongoDB Database Schema
 
 ## `User`
-| Field name  | Data type | Details |
-| ------------- | ------------- | ------------- |
-| `_id`  | ObjectId | |
-| `fullname`  | String  | required |
-| `username`  | String  | required |
-| `email`  | String  | required |
-| `password`  | String  | required |
-| `cover`  | Binary| default: null|
-| `avatar`  | Binary| default: null|
-| `birth_date`  | Date| required |
-| `createdAt`  | Date| | 
-| `updatedAt`  | Date| |
 
+```javascript
+UserSchema = new Schema(
+  {
+    fullname: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    username: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    email: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    password: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    birth_date: {
+      type: Date,
+      required: true,
+    },
+    bio: {
+      type: String,
+      default: null,
+      trim: true,
+    },
+    location: {
+      type: String,
+      default: null,
+      trim: true,
+    },
+    website: {
+      type: String,
+      default: null,
+      trim: true,
+    },
+    avatar: {
+      type: Buffer,
+      default: null,
+    },
+    cover: {
+      type: Buffer,
+      default: null,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
 
+```
 ## `Tweet`
-| Field name  | Data type | Details |
-| ------------- | ------------- | ------------- |
-| `_id`  | ObjectId | |
-| `user`  | ObjectId| required, ref |
-| `text`  | String  | required|
-| `tweet`  | ObjectId| default: null, ref |
-| `createdAt`  | Date| | 
-| `updatedAt`  | Date| |
+
+```javascript
+const TweetSchema = new Schema(
+  {
+    user: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    text: {
+      type: String,
+      required: true,
+    },
+    tweet: {
+      type: Schema.Types.ObjectId,
+      ref: 'Tweet',
+      default: null,
+    },
+    media: {
+      type: Buffer,
+      default: null,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+```
 
 
 ## `Like`
-| Field name  | Data type | Details |
-| ------------- | ------------- | ------------- |
-| `_id`  | ObjectId | |
-| `user`  | ObjectId| required, ref |
-| `tweet`  | ObjectId| required, ref |
-| `createdAt`  | Date| | 
-| `updatedAt`  | Date| |
+
+```javascript
+const LikeSchema = new Schema(
+  {
+    user: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    tweet: {
+      type: Schema.Types.ObjectId,
+      ref: 'Tweet',
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+```
+## `Follow`
+
+```javascript
+const FollowSchema = new Schema(
+  {
+    follower: {
+      type: Schema.Types.ObjectId,
+      ref: 'users',
+    },
+    followed: {
+      type: Schema.Types.ObjectId,
+      ref: 'users',
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+```
