@@ -1,10 +1,13 @@
 # API Endpoints
 
+## `auth`
+* `POST /api/users/register` -  sign up a user
+* `POST /api/users/login` -  sign in a user
+
 ## `users`
 
 * `GET /api/users/:username` -  returns the user information including tweets and likes
-* `POST /api/users/register` -  sign up a user
-* `POST /api/users/login` -  sign in a user
+* `PATCH /api/users/:username` - update user profile
 * `DELETE /api/users/current` -  delete the user account
 
 ### `likes`
@@ -22,6 +25,11 @@
 * `POST /api/users/:id/cover` -  add an cover on the profile 
 * `DELETE /api/users/:id/cover` -  delete the cover
 
+### `follows`
+
+* `GET /api/users/:id/follows` -  get the user's followers and following
+* `POST /api/users/:id/follows` -  follow a user
+* `DELETE /api/users/:id/follows` -  unfollow a user
 
 ***
 
@@ -31,7 +39,6 @@
 * `POST /api/tweets` -  create a tweet
 * `GET api/tweets/user/:username` -  returns the all the tweets from a user
 * `GET /api/tweets/:id` -  return a tweet
-* `PATCH /api/tweets/:id` -  update a tweet
 * `DELETE /api/tweets/:id` -  delete a tweet
 * `GET /api/tweets/:id/comments` -  return all the tweet comments
 
