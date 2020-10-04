@@ -1,7 +1,10 @@
 ```yaml
 {
+  "auth": {
+    "token": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9....",
+    "userID": "5f6341c49e5b253ccc5f7e31"
+  }
   "user": {
-    "isAuthenticated": true,
     "user": {
       "_id": "5f6341c49e5b253ccc5f7e31",
       "email": "francis@gmail.com",
@@ -67,10 +70,44 @@
         }
         
       ]
+      "following": [
+        {
+          "_id": '5f7846a30dd8fd5a80a7a25c',
+          "followed": '5f63df519acbba521460719e',
+          "follower": '5f6341c49e5b253ccc5f7e31',
+          "createdAt": '2020-10-03T09:38:43.306Z',
+          "updatedAt": '2020-10-03T09:38:43.306Z',
+          __v: 0
+        },
+        {
+          "_id": '5f79c5449da60c5764c6fdde',
+          "followed": '5f63e11c5d5f7f37f0a0b60f',
+          "follower": '5f6341c49e5b253ccc5f7e31',
+          "createdAt": '2020-10-04T12:51:16.450Z',
+          "updatedAt": '2020-10-04T12:51:16.450Z',
+          __v: 0
+        },
+        
+      ],
+      "followers": [
+        {
+          "_id": '5f784f280dcb3b34506904f3',
+          "followed": '5f6341c49e5b253ccc5f7e31',
+          "follower": '5f63e002debdd90e0473ac95',
+          "createdAt": '2020-10-03T10:15:04.315Z',
+          "updatedAt": '2020-10-03T10:15:04.315Z',
+          __v: 0
+        },
+        {
+          "_id": '5f79d5de0f4aa840e472438d',
+          "followed": '5f6341c49e5b253ccc5f7e31',
+          "follower": '5f6c9dca8f3577418478a4fa',
+          "createdAt": '2020-10-04T14:02:06.962Z',
+          "updatedAt": '2020-10-04T14:02:06.962Z',
+          __v: 0
+        }
+      ]
     },
-    "error": null,
-    "token": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9....",
-    "userID": "5f6341c49e5b253ccc5f7e31"
   },
   "tweet": {
     "all": [
@@ -137,5 +174,12 @@
         ]
       }
     ]
+  }
+  "error": {
+    "auth": null,
+    "users": null,
+    "tweets": null,
+    "comments": null,
+    "likes": null
   }
 }
